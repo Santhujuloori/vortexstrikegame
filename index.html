@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vortex Strike Arcade</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Vortex Strike home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Vortex Strike</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#game">Play</a>
+        <a href="#profile">Pilot</a>
+        <a href="#leaderboard">Scores</a>
+      </nav>
+      <button id="quickStartBtn" class="header-action" type="button">Launch</button>
+    </header>
+
+    <main>
+      <section id="home" class="hero-section">
+        <div class="hero-content">
+          <p class="eyebrow">Offline browser arcade</p>
+          <h1>Vortex Strike</h1>
+          <p class="hero-copy">
+            A fast Canvas space shooter with persistent pilots, local scores,
+            responsive controls, and punchy synthesized audio.
+          </p>
+          <div class="hero-actions" aria-label="Game actions">
+            <button id="heroStartBtn" class="primary-btn" type="button">Start Mission</button>
+            <a class="ghost-btn" href="#game">Open Console</a>
+          </div>
+          <div class="hero-stats" aria-label="Saved player snapshot">
+            <div>
+              <span>Pilot</span>
+              <strong id="heroPilotName">Nova</strong>
+            </div>
+            <div>
+              <span>Best</span>
+              <strong id="heroBestScore">0</strong>
+            </div>
+            <div>
+              <span>Rank</span>
+              <strong id="heroRank">Rookie</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="game" class="arcade-section" aria-labelledby="gameTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Live console</p>
+          <h2 id="gameTitle">Space Shooter</h2>
+        </div>
+
+        <div class="hud-bar" aria-label="Current run status">
+          <div class="hud-tile">
+            <span>Score</span>
+            <strong id="scoreDisplay">0</strong>
+          </div>
+          <div class="hud-tile">
+            <span>Best</span>
+            <strong id="bestDisplay">0</strong>
+          </div>
+          <div class="hud-tile">
+            <span>Wave</span>
+            <strong id="waveDisplay">1</strong>
+          </div>
+          <div class="hud-tile">
+            <span>Shield</span>
+            <strong id="shieldDisplay">3</strong>
+          </div>
+        </div>
+
+        <div class="arcade-layout">
+          <div class="game-stage">
+            <canvas id="gameCanvas" width="960" height="540" aria-label="Playable space shooter"></canvas>
+            <div id="gameOverlay" class="game-overlay">
+              <span id="overlayKicker">Ready</span>
+              <strong id="overlayTitle">Awaiting Launch</strong>
+              <p id="overlayText">Press start when your pilot is loaded.</p>
+              <button id="overlayStartBtn" class="primary-btn" type="button">Start Game</button>
+            </div>
+          </div>
+
+          <aside class="command-panel" aria-label="Game controls and player state">
+            <div class="pilot-card panel-card">
+              <div class="pilot-avatar" id="pilotAvatar" aria-hidden="true">NV</div>
+              <div>
+                <span class="panel-label">Active pilot</span>
+                <strong id="activePilotName">Nova</strong>
+                <small id="activePilotTag">Vector Runner</small>
+              </div>
+            </div>
+
+            <div class="control-grid">
+              <button id="startBtn" class="panel-btn" type="button">Start</button>
+              <button id="pauseBtn" class="panel-btn" type="button">Pause</button>
+              <button id="soundBtn" class="panel-btn" type="button" aria-pressed="true">SFX On</button>
+              <button id="resetRunBtn" class="panel-btn danger" type="button">Reset Run</button>
+            </div>
+
+            <div class="run-card panel-card">
+              <span class="panel-label">Run telemetry</span>
+              <div class="meter-row">
+                <span>Charge</span>
+                <div class="meter"><span id="chargeMeter"></span></div>
+              </div>
+              <div class="meter-row">
+                <span>Threat</span>
+                <div class="meter threat"><span id="threatMeter"></span></div>
+              </div>
+            </div>
+
+            <div class="mini-board panel-card">
+              <span class="panel-label">Top local scores</span>
+              <ol id="miniLeaderboard"></ol>
+            </div>
+          </aside>
+        </div>
+
+        <div class="touch-controls" aria-label="Touch controls">
+          <button type="button" data-control="left">Left</button>
+          <button type="button" data-control="fire">Fire</button>
+          <button type="button" data-control="right">Right</button>
+        </div>
+      </section>
+
+      <section id="profile" class="profile-section" aria-labelledby="profileTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Pilot bay</p>
+          <h2 id="profileTitle">Player Profile</h2>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+          <label>
+            <span>Pilot name</span>
+            <input id="playerName" name="playerName" type="text" maxlength="18" autocomplete="nickname" />
+          </label>
+          <label>
+            <span>Callsign</span>
+            <input id="playerTag" name="playerTag" type="text" maxlength="24" />
+          </label>
+          <label>
+            <span>Ship color</span>
+            <input id="shipColor" name="shipColor" type="color" value="#00f5d4" />
+          </label>
+          <button class="primary-btn" type="submit">Save Pilot</button>
+        </form>
+
+        <div class="profile-stats" aria-label="Pilot statistics">
+          <div>
+            <span>Games</span>
+            <strong id="gamesPlayed">0</strong>
+          </div>
+          <div>
+            <span>Total Score</span>
+            <strong id="totalScore">0</strong>
+          </div>
+          <div>
+            <span>Best Wave</span>
+            <strong id="bestWave">1</strong>
+          </div>
+          <div>
+            <span>Accuracy</span>
+            <strong id="accuracyDisplay">0%</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="leaderboard" class="leaderboard-section" aria-labelledby="leaderboardTitle">
+        <div class="leaderboard-head">
+          <div class="section-heading">
+            <p class="eyebrow">Local storage</p>
+            <h2 id="leaderboardTitle">Leaderboard</h2>
+          </div>
+          <button id="clearScoresBtn" class="ghost-btn danger" type="button">Clear Scores</button>
+        </div>
+
+        <div class="score-table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Pilot</th>
+                <th scope="col">Score</th>
+                <th scope="col">Wave</th>
+                <th scope="col">Date</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Vortex Strike Arcade</span>
+      <span id="storageStatus">Local save online</span>
+    </footer>
+  </body>
+</html>
